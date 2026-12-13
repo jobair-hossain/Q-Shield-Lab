@@ -757,3 +757,147 @@ main{flex:1}
 @media (max-width:680px){.qai-feature{padding:28px 22px;border-radius:16px}.qai-stats{grid-template-columns:1fr 1fr}.qai-hint{display:none}}
 @media (prefers-reduced-motion:reduce){.qai-feature,.qai-feature:hover{transform:none}}
 .resource-card a+a{margin-left:16px}
+
+
+/* =====================================================================
+   LIVELY ICONS AND HOVER EFFECTS
+   Icon tiles use the Quantum-AI Seminar colors: purple tile, gold line art, cyan accents.
+   They animate gently while on screen (assets/js/lively.js) and respond to hover.
+   ===================================================================== */
+.qi{--qg:#f0c96b;--qc:#3fe0e8;position:relative;display:grid;place-items:center;flex:none;width:57px;height:57px;border-radius:13px;
+  background:linear-gradient(135deg,#372050,#5a3785);color:var(--qg);border:1px solid rgba(201,153,80,.46);overflow:hidden;isolation:isolate;
+  box-shadow:0 10px 24px -14px rgba(34,16,58,.7);transition:transform .4s cubic-bezier(.2,.8,.2,1),box-shadow .4s,border-color .4s}
+.qi::before{content:"";position:absolute;inset:-45%;z-index:-1;background:linear-gradient(115deg,transparent 42%,rgba(240,201,107,.24) 50%,transparent 58%);transform:translateX(-75%)}
+.qi::after{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(circle at 50% 45%,rgba(63,224,232,.22),transparent 66%);opacity:0;transition:opacity .4s}
+.qi.qi-on::before{animation:qiShine 7s ease-in-out infinite}
+.qi svg{width:66%;height:66%;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;overflow:visible}
+.qi svg *{transform-box:fill-box;transform-origin:center}
+.qi svg [transform]{transform-box:view-box;transform-origin:0 0}
+.qi .qi-spin{transform-box:view-box;transform-origin:50% 50%}
+.qi .acc{stroke:var(--qc)}
+.qi .fill-g{fill:var(--qg);stroke:none}
+.qi .fill-c{fill:var(--qc);stroke:none}
+
+/* hover: on the tile itself, or anywhere on the card that holds it */
+.qi:hover,.research-area:hover .qi,.pillar-card:hover .qi,.event-card:hover .qi,.update-item:hover .qi,.section:hover>.section-title .qi,.grant-group:hover .qi{
+  transform:translateY(-3px) rotate(-4deg) scale(1.05);border-color:rgba(240,201,107,.9);
+  box-shadow:0 0 0 4px rgba(240,201,107,.14),0 18px 34px -14px rgba(88,44,131,.8)}
+.qi:hover::after,.research-area:hover .qi::after,.pillar-card:hover .qi::after,.event-card:hover .qi::after,.update-item:hover .qi::after,.section:hover>.section-title .qi::after{opacity:1}
+
+/* sizes */
+.qi.qi-sm{width:30px;height:30px;border-radius:8px}
+.qi.qi-sm svg{width:72%;height:72%;stroke-width:3}
+.qi.qi-h{width:46px;height:46px;border-radius:12px;display:inline-grid;vertical-align:middle;margin:0 14px 0 0}
+.research-area-icon.qi{width:88px;height:88px;border-radius:18px;background:linear-gradient(135deg,#372050,#5a3785);border:1px solid rgba(201,153,80,.46);box-shadow:0 16px 30px -18px rgba(34,16,58,.8)}
+.research-area-icon.qi svg{width:58%;height:58%;stroke-width:2}
+.event-icon.qi{width:120px;height:90px;border-radius:14px;background:linear-gradient(135deg,#372050,#5a3785);color:var(--qg)}
+.event-icon.qi svg{width:50px;height:50px}
+.pillar-card .card-top .qi{margin-bottom:2px}
+@media (max-width:760px){.research-area-icon.qi{width:67px;height:67px;border-radius:13px}}
+
+/* motion (only while the icon is on screen) */
+.qi .qi-faint{opacity:.32}
+.qi .qi-trace{stroke-dasharray:24 76;stroke-dashoffset:100}
+.qi-on .qi-trace{animation:qiTrace 2.6s linear infinite}
+.qi-on .qi-beat{animation:qiBeat 1.7s ease-in-out infinite}
+.qi-on .qi-spin{animation:qiSpin 18s linear infinite}
+.qi-on .qi-core{animation:qiPulse 2.4s ease-in-out infinite}
+.qi-on .qi-e{animation:qiPulse 1.8s ease-in-out infinite}
+.qi-on .qi-e.e2{animation-delay:.6s}.qi-on .qi-e.e3{animation-delay:1.2s}
+.qi-on .qi-scan{animation:qiScan 3.4s ease-in-out infinite}
+.qi .qi-shackle{transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+.qi .qi-pins{stroke-dasharray:4 3}
+.qi-on .qi-pins{animation:qiFlow 1.6s linear infinite}
+.qi .qi-l,.qi .qi-r{transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+.qi-on .qi-wave{animation:qiWave 2.1s ease-out infinite}
+.qi-on .qi-wave.w2{animation-delay:.25s}.qi-on .qi-wave.w3{animation-delay:.5s}
+.qi-on .qi-live{animation:qiBlink 1.6s ease-in-out infinite}
+.qi .qi-tassel{transform-origin:50% 0}
+.qi-on .qi-tassel{animation:qiSwing 3.2s ease-in-out infinite}
+.qi-on .qi-cursor{animation:qiBlink 1.1s steps(1) infinite}
+.qi-on .qi-node{animation:qiPulse 2.6s ease-in-out infinite}
+.qi-on .qi-node.n2{animation-delay:.45s}.qi-on .qi-node.n3{animation-delay:.9s}
+
+/* hover extras */
+:is(.qi:hover,.research-area:hover .qi,.pillar-card:hover .qi,.grant-group:hover .qi) .qi-shackle{transform:translateY(-4px)}
+:is(.qi:hover,.research-area:hover .qi,.pillar-card:hover .qi,.section:hover>.section-title .qi) .qi-l{transform:translateX(-3px)}
+:is(.qi:hover,.research-area:hover .qi,.pillar-card:hover .qi,.section:hover>.section-title .qi) .qi-r{transform:translateX(3px)}
+:is(.qi:hover,.research-area:hover .qi,.pillar-card:hover .qi) .qi-spin{animation-duration:5s}
+
+/* icons in long lists only move while their row is hovered */
+.qi-hov *,.qi-hov::before{animation-play-state:paused!important}
+:is(.qi-hov:hover,.event-card:hover,.update-item:hover) .qi-hov *,:is(.event-card:hover,.update-item:hover) .qi-hov::before,.qi-hov:hover::before{animation-play-state:running!important}
+
+@keyframes qiShine{0%,72%{transform:translateX(-75%)}100%{transform:translateX(75%)}}
+@keyframes qiTrace{from{stroke-dashoffset:100}to{stroke-dashoffset:0}}
+@keyframes qiBeat{0%,100%{transform:scale(1)}14%{transform:scale(1.07)}28%{transform:scale(1)}42%{transform:scale(1.05)}}
+@keyframes qiSpin{to{transform:rotate(360deg)}}
+@keyframes qiPulse{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.28);opacity:.7}}
+@keyframes qiScan{0%{transform:translateY(0);opacity:0}15%{opacity:1}50%{transform:translateY(34px);opacity:1}85%{opacity:1}100%{transform:translateY(0);opacity:0}}
+@keyframes qiFlow{to{stroke-dashoffset:-14}}
+@keyframes qiWave{0%,100%{opacity:.15}40%{opacity:1}}
+@keyframes qiBlink{50%{opacity:.2}}
+@keyframes qiSwing{0%,100%{transform:rotate(-12deg)}50%{transform:rotate(14deg)}}
+
+/* small inline icons (links) */
+.li{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;vertical-align:-3px;transition:transform .4s cubic-bezier(.2,.8,.2,1)}
+a:hover>.li{transform:rotate(-20deg) scale(1.15)}
+a:hover>.li-globe{transform:rotate(180deg)}
+
+/* research orbit diagram: icons respond on hover */
+.node-icon{transition:transform .35s cubic-bezier(.2,.8,.2,1),color .35s}
+.orbit-node a:hover .node-icon,.orbit-node a:focus-visible .node-icon{transform:scale(1.22) rotate(-8deg);color:var(--cyan)}
+
+/* ---------- light that follows the pointer on cards ---------- */
+.spot{--mx:50%;--my:50%}
+@media (hover:hover){
+  .spot:hover{background-image:radial-gradient(420px circle at var(--mx) var(--my),rgba(119,72,171,.10),rgba(63,224,232,.05) 35%,transparent 62%)}
+}
+
+/* ---------- card hovers ---------- */
+.grant-card{transition:transform .25s,box-shadow .25s,border-color .25s}
+.grant-card:hover{transform:translateY(-3px);box-shadow:var(--shadow-md);border-left-color:var(--cyan)}
+.grant-card .logo-box{transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s}
+.grant-card:hover .logo-box{transform:scale(1.06);box-shadow:0 10px 22px -14px rgba(88,44,131,.6)}
+.resource-card{transition:transform .2s,box-shadow .2s,border-color .2s}
+.resource-card:hover{border-color:var(--purple-500)}
+.pub{margin:0 -16px;padding:20px 16px;border-radius:12px;transition:box-shadow .25s,background-color .25s}
+.pub:hover{box-shadow:inset 3px 0 0 var(--purple-600)}
+.event-card{margin:0 -14px;padding:20px 14px;border-radius:14px;transition:box-shadow .25s}
+.event-card:hover{box-shadow:inset 3px 0 0 var(--purple-600)}
+.update-item{grid-template-columns:30px 1fr;margin:0 -12px;padding:16px 12px;border-radius:10px;transition:background-color .25s}
+.update-item:hover{background-color:#fff}
+.update-item .marker.qi{margin-top:1px}
+.course-card{transition:transform .25s,box-shadow .25s,border-color .25s}
+.course-card:hover{transform:translateY(-3px);box-shadow:var(--shadow-md);border-color:#d3c2e4}
+.step-card,.research-applicant-card,.contact-card,.research-past-card{transition:transform .25s,box-shadow .25s,border-color .25s}
+.step-card:hover,.research-applicant-card:hover,.contact-card:hover,.research-past-card:hover{transform:translateY(-3px);box-shadow:var(--shadow-md)}
+.roster-card img,.collab-card .avatar,.roster-row img{transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+.roster-card:hover img,.collab-card:hover .avatar{transform:scale(1.05)}
+.roster-row{transition:background-color .25s}
+.tag-row span,.sem-chip{transition:background .2s,color .2s,transform .2s}
+.tag-row span:hover,.sem-chip:hover{background:var(--purple-700);color:#fff;transform:translateY(-1px)}
+.section-title::after{transition:width .45s cubic-bezier(.2,.8,.2,1)}
+.section:hover .section-title::after,.grant-group:hover .section-title::after{width:96px}
+.sidebar-btns a{transition:background .2s,border-color .2s,transform .2s}
+.sidebar-btns a:hover{transform:translateY(-2px);border-color:rgba(63,224,232,.6)}
+@media (max-width:960px){.pub{margin:0 -10px;padding:18px 10px}.event-card{margin:0 -10px;padding:18px 10px}}
+
+/* ---------- outreach card: the Quantum-AI Innovators Lab banner ---------- */
+.qai-feature{padding:40px 42px 58px;color:#c9d6f2;
+  background:radial-gradient(1200px 600px at 80% -10%,#1c4ab8 0%,transparent 60%),radial-gradient(900px 500px at -10% 110%,#0e6e8c 0%,transparent 55%),#0a1a3a}
+.qai-feature:hover{transform:none;box-shadow:var(--shadow-lg)}
+.qai-feature canvas.qfield{position:absolute;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
+.qai-slogan{background:linear-gradient(90deg,#7fd8ff,#b6a6ff 45%,#ffc566);-webkit-background-clip:text;background-clip:text;color:transparent}
+.qai-desc{color:#c9d6f2}
+.qai-kicker{color:#7fd8ff}
+.qai-kicker small,.qai-stats span{color:#9fb4e0}
+.qai-stats li:hover{border-color:rgba(255,197,102,.55)}
+.qai-hint{position:absolute;right:clamp(16px,3vw,32px);bottom:16px;margin:0;font:600 12.5px var(--font-body);color:#9fb4e0;display:flex;align-items:center;gap:8px;pointer-events:none;opacity:.85}
+.qai-hint i{width:8px;height:8px;border-radius:50%;background:#ffc566;box-shadow:0 0 10px #ffc566;animation:qaiHint 2.4s infinite}
+@keyframes qaiHint{50%{opacity:.35;transform:scale(.8)}}
+@media (hover:none){.qai-hint .mouse{display:none}}
+@media (hover:hover){.qai-hint .touch{display:none}}
+@media (max-width:680px){.qai-feature{padding:28px 22px 52px}.qai-hint{display:flex;left:22px;right:22px}}
+.qi-on .qi-pen{animation:qiWrite 2.6s ease-in-out infinite}
+@keyframes qiWrite{0%,100%{transform:translate(0,0) rotate(0)}30%{transform:translate(-3px,2px) rotate(-6deg)}60%{transform:translate(2px,-1px) rotate(4deg)}}
