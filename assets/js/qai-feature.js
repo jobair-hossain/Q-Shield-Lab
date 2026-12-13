@@ -4,25 +4,9 @@
 //   pairs joined by a gold wave line are entangled and always show opposite results;
 //   moving the pointer measures nearby qubits (they collapse to 0 or 1 and orbit the pointer);
 //   clicking or tapping sends out an interference wave that pushes them away.
-// The card also shows the lab's live visitor numbers (real counts) when they are available.
 (function () {
   var box = document.querySelector('.qai-feature');
   if (!box) return;
-
-  // ---------- live visitor numbers ----------
-  var tile = box.querySelector('[data-qai-visitors]');
-  if (tile && window.fetch) {
-    fetch('https://raw.githubusercontent.com/jobair-hossain/QAI-Innovators-Lab/stats/visitor-stats.json')
-      .then(function (r) { return r.ok ? r.json() : null; })
-      .then(function (s) {
-        if (!s || !s.visitors) return;
-        var n = Object.keys(s.countries || {}).length;
-        tile.querySelector('b').textContent = Number(s.visitors).toLocaleString('en-US');
-        tile.querySelector('span').textContent = 'Visitors' + (n ? ' from ' + n + (n === 1 ? ' country' : ' countries') : '');
-        tile.hidden = false;
-      })
-      .catch(function () {});
-  }
 
   // ---------- the quantum banner (same code as the Quantum-AI Innovators Lab home banner) ----------
   var cv = box.querySelector('canvas.qfield');

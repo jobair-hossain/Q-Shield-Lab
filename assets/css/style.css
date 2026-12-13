@@ -749,8 +749,6 @@ main{flex:1}
 .qai-stats li:hover{background:rgba(255,255,255,.12);border-color:rgba(63,224,232,.5);transform:translateY(-3px)}
 .qai-stats b{display:block;color:#fff;font:700 1.75rem/1.1 var(--font-display);margin-bottom:6px}
 .qai-stats span{font-size:12.5px;line-height:1.35;color:#cbbbe6}
-.qai-stats li[data-qai-visitors] b::after{content:"";display:inline-block;width:8px;height:8px;margin-left:8px;vertical-align:middle;border-radius:50%;background:#4be3a3;box-shadow:0 0 0 0 rgba(75,227,163,.6);animation:qaiPulse 2s infinite}
-@keyframes qaiPulse{70%{box-shadow:0 0 0 8px rgba(75,227,163,0)}100%{box-shadow:0 0 0 0 rgba(75,227,163,0)}}
 .qai-hint{margin:14px 0 0;font-size:12.5px;color:#b9a8d8;transition:color .25s}
 .qai-feature.is-measuring .qai-hint{color:var(--cyan)}
 @media (max-width:1100px){.qai-feature{grid-template-columns:1fr;gap:26px}.qai-stats{grid-template-columns:repeat(4,1fr)}}
@@ -901,3 +899,11 @@ a:hover>.li-globe{transform:rotate(180deg)}
 @media (max-width:680px){.qai-feature{padding:28px 22px 52px}.qai-hint{display:flex;left:22px;right:22px}}
 .qi-on .qi-pen{animation:qiWrite 2.6s ease-in-out infinite}
 @keyframes qiWrite{0%,100%{transform:translate(0,0) rotate(0)}30%{transform:translate(-3px,2px) rotate(-6deg)}60%{transform:translate(2px,-1px) rotate(4deg)}}
+
+/* Undergraduate researchers: three per row, same card design as graduate students */
+.roster-grid.roster-grid--three{grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.roster-grid--three .roster-card--graduate{grid-template-columns:112px minmax(0,1fr)}
+.roster-grid--three .roster-card--graduate .avatar,.roster-grid--three .roster-card--graduate .avatar-placeholder{width:96px;height:96px;margin:16px 0 16px 16px}
+.roster-grid--three .roster-card--graduate .card-body{padding:16px 14px 16px 14px}
+@media (max-width:1150px){.roster-grid.roster-grid--three{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:680px){.roster-grid.roster-grid--three{grid-template-columns:1fr}}
