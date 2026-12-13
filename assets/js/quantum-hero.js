@@ -19,7 +19,7 @@
 
   var C0 = [94, 220, 255], C1 = [178, 140, 255];
   var GOLD = '255,203,112', RED = '255,96,122', LINK = '160,185,255';
-  var PROBE = 58, WAVE_MAX = 150, TAU = Math.PI * 2;
+  var PROBE = 46, WAVE_MAX = 150, TAU = Math.PI * 2;
 
   var W, H, A, nodes = [], edges = [], cells = [], pulses = [], pairs = [], waves = [], packets = [], threats = [];
   var mouse = null, par = { x: 0, y: 0 }, t = 0, running = true, nextGate = 30, nextThreat = 120;
@@ -284,7 +284,9 @@
       ctx.strokeStyle = 'rgba(' + GOLD + ',.5)'; ctx.setLineDash([3, 6]); ctx.lineWidth = 1;
       ctx.beginPath(); ctx.arc(0, 0, PROBE, 0, TAU); ctx.stroke();
       ctx.setLineDash([]); ctx.restore();
-      ctx.fillStyle = 'rgba(' + GOLD + ',.9)'; ctx.beginPath(); ctx.arc(mouse.x, mouse.y, 1.8, 0, TAU); ctx.fill();
+      ctx.strokeStyle = 'rgba(' + GOLD + ',.75)'; ctx.lineWidth = 1.2;
+      ctx.beginPath(); ctx.arc(mouse.x, mouse.y, 6.5, 0, TAU); ctx.stroke();
+      ctx.fillStyle = 'rgba(' + GOLD + ',.95)'; ctx.beginPath(); ctx.arc(mouse.x, mouse.y, 2.6, 0, TAU); ctx.fill();
     }
   }
 
