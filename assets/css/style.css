@@ -134,24 +134,17 @@ input,select,textarea{font:inherit}
 .sidebar .sidebar-badge img {
   display: block;
   width: 100%;
+  max-width: 236px;
   height: auto;
   object-fit: contain;
-
-  /* Soft lavender-white edge and subtle purple glow */
-  filter:
-    drop-shadow(0 0 1px rgba(244, 237, 255, 0.62))
-    drop-shadow(0 0 4px rgba(172, 135, 224, 0.18));
-
-  transition: filter 220ms ease;
+  transition: transform 220ms ease, filter 220ms ease;
 }
 
-/* Subtle hover, without excessive brightness */
+/* Subtle hover: a soft cyan lift that matches the site accent */
 .sidebar .sidebar-badge:hover img,
 .sidebar .sidebar-badge:focus-visible img {
-  filter:
-    drop-shadow(0 0 1.5px rgba(250, 247, 255, 0.78))
-    drop-shadow(0 0 6px rgba(177, 145, 234, 0.28))
-    drop-shadow(0 0 9px rgba(63, 224, 232, 0.09));
+  transform: translateY(-1px);
+  filter: drop-shadow(0 0 10px rgba(63, 224, 232, 0.22));
 }
 
 @media (prefers-reduced-motion: reduce) {
