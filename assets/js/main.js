@@ -1,20 +1,95 @@
-// Q-SHIELD Lab — shared site behavior: mobile nav toggle, scroll reveal, footer year.
+// Q-SHIELD Lab — shared site behavior: light/dark theme, phone menu drawer, scroll reveal, footer year.
 (function () {
   document.documentElement.classList.add('js');
 
+  var root = document.documentElement;
+
+  // ---- Light / dark theme: remembers the visitor's choice, otherwise follows the system.
+  var themeBtn = document.querySelector('.theme-toggle');
+  var metaTheme = document.querySelector('meta[name="theme-color"]');
+  function syncTheme() {
+    var dark = root.getAttribute('data-theme') === 'dark';
+    if (themeBtn) {
+      themeBtn.setAttribute('aria-pressed', dark ? 'true' : 'false');
+      themeBtn.setAttribute('aria-label', dark ? 'Switch to light mode' : 'Switch to dark mode');
+      themeBtn.title = dark ? 'Light mode' : 'Dark mode';
+    }
+    if (metaTheme) metaTheme.setAttribute('content', dark ? '#0f0a1a' : '#22103a');
+  }
+  function setTheme(t) {
+    if (t === 'dark') root.setAttribute('data-theme', 'dark'); else root.removeAttribute('data-theme');
+    syncTheme();
+  }
+  if (themeBtn) {
+    themeBtn.addEventListener('click', function () {
+      var next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+      setTheme(next);
+      try { localStorage.setItem('qs-theme', next); } catch (e) {}
+    });
+  }
+  if (window.matchMedia) {
+    var mq = window.matchMedia('(prefers-color-scheme: dark)');
+    var follow = function (e) {
+      var saved = null;
+      try { saved = localStorage.getItem('qs-theme'); } catch (err) {}
+      if (!saved) setTheme(e.matches ? 'dark' : 'light');
+    };
+    if (mq.addEventListener) mq.addEventListener('change', follow); else if (mq.addListener) mq.addListener(follow);
+  }
+  syncTheme();
+
+  // ---- Phone and tablet menu: the sidebar slides in with the page links on top.
   var toggle = document.querySelector('.sidebar-toggle');
   var topnav = document.querySelector('.topnav');
-  if (toggle && topnav) {
+  var sidebar = document.querySelector('.sidebar');
+  if (toggle && topnav && sidebar) {
+    var head = document.createElement('div');
+    head.className = 'drawer-head';
+    head.innerHTML = '<span class="drawer-title">Menu</span>' +
+      '<button class="sidebar-close" type="button" aria-label="Close menu">' +
+      '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>';
+    var dnav = document.createElement('nav');
+    dnav.className = 'drawer-nav';
+    dnav.setAttribute('aria-label', 'Pages');
+    topnav.querySelectorAll(':scope > a:not(.topnav-brand)').forEach(function (a) {
+      dnav.appendChild(a.cloneNode(true));
+    });
+    sidebar.insertBefore(dnav, sidebar.firstChild);
+    sidebar.insertBefore(head, sidebar.firstChild);
+    var scrim = document.createElement('div');
+    scrim.className = 'sidebar-scrim';
+    document.body.appendChild(scrim);
+    var closeBtn = head.querySelector('.sidebar-close');
+
+    var mobile = window.matchMedia('(max-width:960px)');
+    var setInert = function () {
+      // Off-screen drawer stays out of the tab order on phones.
+      var hide = mobile.matches && !document.body.classList.contains('drawer-open');
+      if (hide) sidebar.setAttribute('inert', ''); else sidebar.removeAttribute('inert');
+    };
+    var open = function () {
+      document.body.classList.add('drawer-open');
+      toggle.setAttribute('aria-expanded', 'true');
+      setInert();
+      closeBtn.focus({ preventScroll: true });
+    };
+    var close = function (refocus) {
+      if (!document.body.classList.contains('drawer-open')) return;
+      document.body.classList.remove('drawer-open');
+      toggle.setAttribute('aria-expanded', 'false');
+      setInert();
+      if (refocus) toggle.focus({ preventScroll: true });
+    };
     toggle.addEventListener('click', function () {
-      var open = topnav.classList.toggle('open');
-      toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+      document.body.classList.contains('drawer-open') ? close(true) : open();
     });
-    topnav.querySelectorAll('a').forEach(function (a) {
-      a.addEventListener('click', function () {
-        topnav.classList.remove('open');
-        toggle.setAttribute('aria-expanded', 'false');
-      });
-    });
+    closeBtn.addEventListener('click', function () { close(true); });
+    scrim.addEventListener('click', function () { close(true); });
+    dnav.addEventListener('click', function (e) { if (e.target.closest('a')) close(false); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') close(true); });
+    var onChange = function () { if (!mobile.matches) close(false); setInert(); };
+    if (mobile.addEventListener) mobile.addEventListener('change', onChange); else if (mobile.addListener) mobile.addListener(onChange);
+    setInert();
   }
 
   // Use the official, UCA-hosted academic logo when available.

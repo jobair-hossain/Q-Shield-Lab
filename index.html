@@ -12,12 +12,13 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/css/style.css">
+<script>(function(){var d=document.documentElement;try{var t=localStorage.getItem("qs-theme");if(!t&&window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches)t="dark";if(t==="dark")d.setAttribute("data-theme","dark")}catch(e){}})();</script>
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
 <div class="app">
 
-  <aside class="sidebar">
+  <aside class="sidebar" id="lab-sidebar" aria-label="Lab information">
     <a class="sidebar-badge" href="index.html"
       aria-label="Q-SHIELD Lab home">
       <img src="assets/img/q-shield-logo-sidebar.svg" width="1378" height="1212"
@@ -54,9 +55,8 @@
 
   <div class="content">
     <nav class="topnav" aria-label="Primary">
-      <button class="sidebar-toggle" aria-label="Toggle menu" aria-expanded="false">
-        <span class="bar"></span><span class="bar"></span><span class="bar"></span>
-      </button>
+      <a class="topnav-brand" href="index.html" aria-label="Q-SHIELD Lab home"><img src="assets/img/q-shield-emblem.svg" alt="" width="40" height="40"><span class="topnav-brand-text"><b>Q-SHIELD Lab</b><small>University of Central Arkansas</small></span></a>
+      <button class="sidebar-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="lab-sidebar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
       <a href="index.html" aria-current="page">Home</a>
       <a href="research.html">Research</a>
       <a href="awards.html">Awards</a>
@@ -68,6 +68,7 @@
       <!-- <a href="contact.html">Contact</a> -->
       <a href="events.html">Events</a>
       <a class="nav-qai" href="https://jobair-hossain.github.io/QAI-Innovators-Lab/" target="_blank" rel="noopener" title="Quantum-AI Innovators Lab: our K-12 outreach initiative (opens in a new tab)"><img src="assets/img/logos/qai-innovators-lab.svg" alt="" width="20" height="20"><span>QAI Innovators Lab</span><span class="nav-qai-ext" aria-hidden="true">&#8599;</span></a>
+      <button class="theme-toggle" type="button" aria-label="Switch to dark mode" aria-pressed="false"><svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5a8.5 8.5 0 1 0 11 11z"/></svg><svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></svg></button>
     </nav>
 
     <header class="banner banner--home">
