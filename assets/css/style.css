@@ -167,7 +167,7 @@ input,select,textarea{font:inherit}
   margin-top: 28px;
 }
 
-.sidebar-title{font-family:var(--font-display);text-align:center;font-size:20.5px;font-weight:600;line-height:1.4;color:#fff;margin:0 0 14px}
+.sidebar-title{font-family:var(--font-display);text-align:center;font-size:20.5px;font-weight:600;line-height:1.4;color:#fff;margin:0 -16px 14px}
 
 /* Emphasize the initials that form Q-SHIELD, without repeating the lab name on Home. */
 .sidebar-title .sidebar-initial{font-weight:800;color:#bceef3;text-decoration:underline;text-decoration-color:var(--cyan);text-decoration-thickness:2px;text-underline-offset:3px;text-decoration-skip-ink:none}
@@ -944,6 +944,7 @@ html[data-theme="dark"] .theme-toggle .i-moon{display:none}
   .drawer-nav a.nav-qai img{width:22px;height:22px;border-radius:6px}
   .drawer-nav a.nav-qai .nav-qai-ext{margin-left:auto;opacity:.75}
   .sidebar .sidebar-badge img{max-width:200px}
+  .sidebar-title{margin:0 0 14px}
 }
 @media (max-width:380px){
   .topnav-brand-text small{display:none}
