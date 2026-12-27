@@ -971,17 +971,6 @@ html[data-theme="dark"] .theme-toggle .i-moon{display:none}
 .lang-menu a[aria-current]{background:var(--soft-2);color:var(--purple-700)}
 .lang-menu a[aria-current]::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--accent-line);margin-inline-end:9px}
 
-/* Sun and moon side by side, with a knob on the active one */
-@media (min-width:961px){
-  .theme-toggle{position:relative;display:inline-flex;align-items:center;justify-content:space-between;width:70px;border-radius:999px;padding:0 9px;direction:ltr}
-  .theme-toggle::before{content:"";position:absolute;top:3px;left:3px;width:32px;height:32px;border-radius:50%;background:var(--soft-2);box-shadow:0 1px 4px rgba(21,10,34,.22);transition:transform .25s}
-  .theme-toggle svg,html[data-theme="dark"] .theme-toggle svg{display:block!important;position:relative;width:18px;height:18px;opacity:.55}
-  .theme-toggle .i-sun{order:1;opacity:1}
-  .theme-toggle .i-moon{order:2}
-  html[data-theme="dark"] .theme-toggle::before{transform:translateX(32px);background:#3b2a5f}
-  html[data-theme="dark"] .theme-toggle .i-moon{opacity:1}
-  html[data-theme="dark"] .theme-toggle .i-sun{opacity:.55}
-}
 @media (max-width:960px){
   .nav-tools{order:2;margin-inline-start:auto}
 }
