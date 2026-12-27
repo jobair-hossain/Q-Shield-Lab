@@ -9,7 +9,7 @@ Q-SHIELD conducts research at the intersection of artificial intelligence, quant
 
 ## About this website
 
-The site uses **HTML, CSS, and vanilla JavaScript**. No frontend framework, package installation, build process, or database is required. It can be hosted directly on GitHub Pages.
+The site uses **HTML, CSS, and vanilla JavaScript**. No frontend framework or database is required; a small script generates the translated pages (see Languages). It can be hosted directly on GitHub Pages.
 
 The layout includes a persistent sidebar with a map and institutional information, a responsive navigation bar, and page-specific content. The visual design uses UCA-inspired purple tones and a quantum-themed animated banner.
 
@@ -28,6 +28,14 @@ The layout includes a persistent sidebar with a map and institutional informatio
 | `events.html` | Historical events page retained in the repository; navigation entry commented out |
 
 The four main research areas are **Health Informatics, Quantum AI, Cybersecurity, and Software Engineering**. Quantum AI includes cross-cutting methods, while the other areas highlight applications and systems research.
+
+## Languages
+
+English is the original. Bengali, Chinese, Arabic, Hindi, Spanish, French, Portuguese, and Russian copies live in `bn/`, `zh/`, `ar/`, `hi/`, `es/`, `fr/`, `pt/`, and `ru/`. Those folders are generated, so do not edit them by hand.
+
+1. Edit the English page in the repository root.
+2. Add or correct the translation in `_i18n/lang/<language>.json` (English text on the left, translation on the right).
+3. Run `python3 _i18n/build.py` (needs `pip install beautifulsoup4`). It rebuilds every language and `sitemap.xml`, and lists any text that still needs a translation.
 
 ## Getting started
 

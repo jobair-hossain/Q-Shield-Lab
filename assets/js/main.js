@@ -3,6 +3,7 @@
   document.documentElement.classList.add('js');
 
   var root = document.documentElement;
+  var T = window.QS_I18N || {}; // translated labels on the language pages
 
   // ---- Light / dark theme: remembers the visitor's choice, otherwise follows the system.
   var themeBtn = document.querySelector('.theme-toggle');
@@ -11,8 +12,8 @@
     var dark = root.getAttribute('data-theme') === 'dark';
     if (themeBtn) {
       themeBtn.setAttribute('aria-pressed', dark ? 'true' : 'false');
-      themeBtn.setAttribute('aria-label', dark ? 'Switch to light mode' : 'Switch to dark mode');
-      themeBtn.title = dark ? 'Light mode' : 'Dark mode';
+      themeBtn.setAttribute('aria-label', dark ? (T.toLight || 'Switch to light mode') : (T.toDark || 'Switch to dark mode'));
+      themeBtn.title = dark ? (T.light || 'Light mode') : (T.dark || 'Dark mode');
     }
     if (metaTheme) metaTheme.setAttribute('content', dark ? '#0f0a1a' : '#22103a');
   }
@@ -38,6 +39,18 @@
   }
   syncTheme();
 
+  // ---- Language menu: closes on outside click or Escape, and keeps the place on the page (#section).
+  var lang = document.querySelector('details.lang');
+  if (lang) {
+    document.addEventListener('click', function (e) { if (!lang.contains(e.target)) lang.open = false; });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && lang.open) { lang.open = false; lang.querySelector('summary').focus(); }
+    });
+    lang.querySelectorAll('a').forEach(function (a) {
+      a.addEventListener('click', function () { a.href = a.href.split('#')[0].split('?')[0] + location.search + location.hash; });
+    });
+  }
+
   // ---- Phone and tablet menu: the sidebar slides in with the page links on top.
   var toggle = document.querySelector('.sidebar-toggle');
   var topnav = document.querySelector('.topnav');
@@ -45,12 +58,12 @@
   if (toggle && topnav && sidebar) {
     var head = document.createElement('div');
     head.className = 'drawer-head';
-    head.innerHTML = '<span class="drawer-title">Menu</span>' +
-      '<button class="sidebar-close" type="button" aria-label="Close menu">' +
+    head.innerHTML = '<span class="drawer-title">' + (T.menu || 'Menu') + '</span>' +
+      '<button class="sidebar-close" type="button" aria-label="' + (T.closeMenu || 'Close menu') + '">' +
       '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>';
     var dnav = document.createElement('nav');
     dnav.className = 'drawer-nav';
-    dnav.setAttribute('aria-label', 'Pages');
+    dnav.setAttribute('aria-label', T.pages || 'Pages');
     topnav.querySelectorAll(':scope > a:not(.topnav-brand)').forEach(function (a) {
       dnav.appendChild(a.cloneNode(true));
     });

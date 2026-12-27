@@ -3,6 +3,8 @@
 // A single photo stays still; controls and rotation are enabled at two or more.
 (function () {
   'use strict';
+  var T = window.QS_I18N || {};
+  function label(key, text, i, n) { return (T[key] || text).replace('{i}', i).replace('{n}', n); }
   var gallery = document.querySelector('.lab-slideshow');
   if (!gallery) return;
 
@@ -28,10 +30,10 @@
     var dot = document.createElement('button');
     dot.type = 'button';
     dot.className = 'lab-slideshow-dot';
-    dot.setAttribute('aria-label', 'Show photo ' + (index + 1) + ' of ' + slides.length);
+    dot.setAttribute('aria-label', label('showPhoto', 'Show photo {i} of {n}', index + 1, slides.length));
     dot.addEventListener('click', function () { show(index, true); });
     dotsContainer.appendChild(dot);
-    slide.setAttribute('aria-label', 'Photo ' + (index + 1) + ' of ' + slides.length);
+    slide.setAttribute('aria-label', label('photo', 'Photo {i} of {n}', index + 1, slides.length));
     return dot;
   });
 
@@ -46,7 +48,7 @@
     if (manual && announcement) {
       var caption = slides[active].querySelector('.lab-slide-caption');
       announcement.setAttribute('aria-live', 'polite');
-      announcement.textContent = 'Photo ' + (active + 1) + ' of ' + slides.length +
+      announcement.textContent = label('photo', 'Photo {i} of {n}', active + 1, slides.length) +
         (caption ? ': ' + caption.textContent.trim() : '');
     }
     resetTimer();
@@ -70,8 +72,8 @@
   pauseButton.addEventListener('click', function () {
     userPaused = !userPaused;
     pauseButton.setAttribute('aria-pressed', String(userPaused));
-    pauseButton.setAttribute('aria-label', userPaused ? 'Play slideshow' : 'Pause slideshow');
-    pauseButton.title = userPaused ? 'Play slideshow' : 'Pause slideshow';
+    pauseButton.setAttribute('aria-label', userPaused ? (T.play || 'Play slideshow') : (T.pause || 'Pause slideshow'));
+    pauseButton.title = userPaused ? (T.play || 'Play slideshow') : (T.pause || 'Pause slideshow');
     pauseButton.textContent = userPaused ? '▶' : '❚❚';
     resetTimer();
   });

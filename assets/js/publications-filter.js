@@ -40,7 +40,7 @@
       if (show) visible++;
     });
 
-    if (countEl) countEl.textContent = visible + (visible === 1 ? ' publication' : ' publications');
+    if (countEl) countEl.textContent = window.QS_I18N ? QS_I18N.pubs.replace('{n}', visible) : visible + (visible === 1 ? ' publication' : ' publications');
     if (emptyEl) emptyEl.classList.toggle('show', visible === 0);
   }
 
