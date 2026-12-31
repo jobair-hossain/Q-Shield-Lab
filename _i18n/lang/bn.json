@@ -527,5 +527,13 @@
  "@x13": "বিশেষ গবেষণাপত্র পুরস্কার",
  "@x14": "সেরা গবেষণাপত্র পুরস্কারের মনোনয়ন",
  "@x15": "সেরা পোস্টার পুরস্কার",
- "@x16": "এই পাতাটি ইংরেজি থেকে অনূদিত। <1>মূল ইংরেজি পাতা দেখুন</1>"
+ "@x16": "এই পাতাটি ইংরেজি থেকে অনূদিত। <1>মূল ইংরেজি পাতা দেখুন</1>",
+ "Professor": "অধ্যাপক",
+ "Associate Professor": "সহযোগী অধ্যাপক",
+ "Department of Cybersecurity and Information Technology, and Center for Cybersecurity and AI, University of West Florida": "সাইবার নিরাপত্তা ও তথ্যপ্রযুক্তি বিভাগ এবং সাইবার নিরাপত্তা ও এআই কেন্দ্র, ইউনিভার্সিটি অব ওয়েস্ট ফ্লোরিডা",
+ "Knight Foundation School of Computing and Information Sciences, Florida International University": "নাইট ফাউন্ডেশন স্কুল অব কম্পিউটিং অ্যান্ড ইনফরমেশন সায়েন্সেস, ফ্লোরিডা ইন্টারন্যাশনাল ইউনিভার্সিটি",
+ "Mobile and web security": "মোবাইল ও ওয়েব নিরাপত্তা",
+ "Healthcare security": "স্বাস্থ্যসেবা নিরাপত্তা",
+ "Formal methods": "ফরমাল মেথডস",
+ "IoT security": "IoT নিরাপত্তা"
 }

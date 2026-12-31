@@ -527,5 +527,13 @@
  "@x13": "विशेष शोध पत्र पुरस्कार",
  "@x14": "सर्वश्रेष्ठ शोध पत्र पुरस्कार के लिए नामांकित",
  "@x15": "सर्वश्रेष्ठ पोस्टर पुरस्कार",
- "@x16": "यह पृष्ठ अंग्रेज़ी से अनूदित है। <1>मूल अंग्रेज़ी पृष्ठ देखें</1>"
+ "@x16": "यह पृष्ठ अंग्रेज़ी से अनूदित है। <1>मूल अंग्रेज़ी पृष्ठ देखें</1>",
+ "Professor": "प्रोफ़ेसर",
+ "Associate Professor": "एसोसिएट प्रोफ़ेसर",
+ "Department of Cybersecurity and Information Technology, and Center for Cybersecurity and AI, University of West Florida": "साइबर सुरक्षा और सूचना प्रौद्योगिकी विभाग तथा साइबर सुरक्षा और एआई केंद्र, यूनिवर्सिटी ऑफ़ वेस्ट फ़्लोरिडा",
+ "Knight Foundation School of Computing and Information Sciences, Florida International University": "नाइट फ़ाउंडेशन स्कूल ऑफ़ कंप्यूटिंग एंड इन्फ़ॉर्मेशन साइंसेज़, फ़्लोरिडा इंटरनेशनल यूनिवर्सिटी",
+ "Mobile and web security": "मोबाइल और वेब सुरक्षा",
+ "Healthcare security": "स्वास्थ्य सेवा सुरक्षा",
+ "Formal methods": "औपचारिक विधियाँ",
+ "IoT security": "IoT सुरक्षा"
 }

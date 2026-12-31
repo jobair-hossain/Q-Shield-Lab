@@ -527,5 +527,13 @@
  "@x13": "Prix spécial de l’article",
  "@x14": "Nommé pour le prix du meilleur article",
  "@x15": "Prix du meilleur poster",
- "@x16": "Cette page est traduite de l’anglais. <1>Voir l’original en anglais</1>"
+ "@x16": "Cette page est traduite de l’anglais. <1>Voir l’original en anglais</1>",
+ "Professor": "Professeur",
+ "Associate Professor": "Professeur associé",
+ "Department of Cybersecurity and Information Technology, and Center for Cybersecurity and AI, University of West Florida": "Département de cybersécurité et de technologies de l’information et Centre de cybersécurité et d’IA, University of West Florida",
+ "Knight Foundation School of Computing and Information Sciences, Florida International University": "Knight Foundation School of Computing and Information Sciences, Florida International University",
+ "Mobile and web security": "Sécurité mobile et web",
+ "Healthcare security": "Sécurité des systèmes de santé",
+ "Formal methods": "Méthodes formelles",
+ "IoT security": "Sécurité de l’IoT"
 }

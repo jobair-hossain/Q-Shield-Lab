@@ -527,5 +527,13 @@
  "@x13": "جائزة الورقة الخاصة",
  "@x14": "مرشحة لجائزة أفضل ورقة بحثية",
  "@x15": "جائزة أفضل ملصق",
- "@x16": "هذه الصفحة مترجمة عن الإنجليزية. <1>عرض النص الإنجليزي الأصلي</1>"
+ "@x16": "هذه الصفحة مترجمة عن الإنجليزية. <1>عرض النص الإنجليزي الأصلي</1>",
+ "Professor": "أستاذ",
+ "Associate Professor": "أستاذ مشارك",
+ "Department of Cybersecurity and Information Technology, and Center for Cybersecurity and AI, University of West Florida": "قسم الأمن السيبراني وتكنولوجيا المعلومات ومركز الأمن السيبراني والذكاء الاصطناعي، جامعة غرب فلوريدا",
+ "Knight Foundation School of Computing and Information Sciences, Florida International University": "كلية نايت فاونديشن للحوسبة وعلوم المعلومات، جامعة فلوريدا الدولية",
+ "Mobile and web security": "أمن الأجهزة المحمولة والويب",
+ "Healthcare security": "أمن الرعاية الصحية",
+ "Formal methods": "الأساليب الصورية",
+ "IoT security": "أمن إنترنت الأشياء"
 }

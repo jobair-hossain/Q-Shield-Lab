@@ -527,5 +527,13 @@
  "@x13": "Специальная награда за статью",
  "@x14": "Номинация на награду за лучшую статью",
  "@x15": "Награда за лучший постер",
- "@x16": "Эта страница переведена с английского. <1>Открыть английский оригинал</1>"
+ "@x16": "Эта страница переведена с английского. <1>Открыть английский оригинал</1>",
+ "Professor": "Профессор",
+ "Associate Professor": "Ассоциированный профессор",
+ "Department of Cybersecurity and Information Technology, and Center for Cybersecurity and AI, University of West Florida": "Кафедра кибербезопасности и информационных технологий и Центр кибербезопасности и ИИ, University of West Florida",
+ "Knight Foundation School of Computing and Information Sciences, Florida International University": "Knight Foundation School of Computing and Information Sciences, Florida International University",
+ "Mobile and web security": "Безопасность мобильных и веб-приложений",
+ "Healthcare security": "Безопасность в здравоохранении",
+ "Formal methods": "Формальные методы",
+ "IoT security": "Безопасность интернета вещей"
 }

@@ -527,5 +527,13 @@
  "@x13": "特别论文奖",
  "@x14": "最佳论文奖提名",
  "@x15": "最佳海报奖",
- "@x16": "本页译自英文。<1>查看英文原文</1>"
+ "@x16": "本页译自英文。<1>查看英文原文</1>",
+ "Professor": "教授",
+ "Associate Professor": "副教授",
+ "Department of Cybersecurity and Information Technology, and Center for Cybersecurity and AI, University of West Florida": "西佛罗里达大学网络安全与信息技术系、网络安全与人工智能中心",
+ "Knight Foundation School of Computing and Information Sciences, Florida International University": "佛罗里达国际大学奈特基金会计算与信息科学学院",
+ "Mobile and web security": "移动与 Web 安全",
+ "Healthcare security": "医疗健康安全",
+ "Formal methods": "形式化方法",
+ "IoT security": "物联网安全"
 }
